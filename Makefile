@@ -62,7 +62,7 @@ hash-library:
 	$(MAKE) -C $@ install
 
 libconfuse:
-	./fetch.sh v3.3 https://github.com/libconfuse/libconfuse
+	./fetch.sh v3.4 https://github.com/libconfuse/libconfuse.git
 	cd build/$@ && ./autogen.sh
 	cd build/$@ && CFLAGS_FOR_TARGET="-G0 -O2 -gdwarf-2 -gz" ./configure --host=mips64r5900el-ps2-elf --prefix=${PS2SDK}/ports --disable-shared --disable-examples
 	$(MAKE) -C build/$@ all
@@ -81,7 +81,7 @@ libmad: cmakelibs
 	$(MAKE) -C $@ install
 
 libtap:
-	./fetch.sh master https://github.com/ps2dev/libtap
+	./fetch.sh master https://github.com/ps2dev/libtap.git
 	$(MAKE) -C build/$@ -f Makefile.PS2 all
 	$(MAKE) -C build/$@ -f Makefile.PS2 install
 
@@ -89,7 +89,7 @@ clean-libtap:
 	$(MAKE) -C libtap -f Makefile.PS2 clean
 
 lua:
-	./fetch.sh ee-v5.4.6 https://github.com/ps2dev/lua
+	./fetch.sh ee-v5.4.6 https://github.com/ps2dev/lua.git
 	$(MAKE) -C build/$@ all platform=PS2
 	$(MAKE) -C build/$@ install platform=PS2
 
@@ -105,7 +105,7 @@ madplay: cmakelibs libid3tag libmad
 	$(MAKE) -C $@ install
 
 mmceman:
-	./fetch.sh v2.1.1 https://github.com/ps2-mmce/mmceman
+	./fetch.sh latest https://github.com/ps2-mmce/mmceman.git
 	$(MAKE) -C build/$@ all
 	cp build/$@/mmceman/irx/mmceman.irx $(PS2SDK)/iop/irx/
 	cp build/$@/mmcedrv/irx/mmcedrv.irx $(PS2SDK)/iop/irx/
@@ -142,7 +142,7 @@ sdlttf: sdl cmakelibs
 	$(MAKE) -C $@ install
 
 SIOCookie:
-	./fetch.sh v1.0.4 https://github.com/israpps/SIOCookie
+	./fetch.sh v1.0.4 https://github.com/israpps/SIOCookie.git
 	$(MAKE) -C build/$@ all
 	$(MAKE) -C build/$@ install
 

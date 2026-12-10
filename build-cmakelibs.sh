@@ -67,48 +67,45 @@ function build_irx {
 ##
 ## Clone repos
 ##
-# Try to solve windows linking issues
-$FETCH 5a82f71ed1dfc0bec044d9702463dbdf84ea3b71 https://github.com/madler/zlib.git &
+$FETCH v1.4 https://github.com/madler/zlib.git &
 $FETCH 3.1.2 https://github.com/richgel999/miniz.git &
-$FETCH v5.8.2 https://github.com/tukaani-project/xz.git &
-$FETCH v1.10.0 https://github.com/lz4/lz4.git &
-$FETCH v1.11.4 https://github.com/nih-at/libzip.git &
+$FETCH v5.8.5 https://github.com/tukaani-project/xz.git &
+$FETCH v1.11.1 https://github.com/lz4/lz4.git &
+$FETCH v1.12.1 https://github.com/nih-at/libzip.git &
 $FETCH 2.18.0 https://github.com/ImageOptim/libimagequant.git &
-$FETCH v1.6.53 https://github.com/pnggroup/libpng.git &
-$FETCH VER-2-14-1 https://github.com/freetype/freetype.git &
-$FETCH v1.17.0 https://github.com/google/googletest.git &
-$FETCH 0.2.5 https://github.com/yaml/libyaml.git &
-$FETCH 3.1.3 https://github.com/libjpeg-turbo/libjpeg-turbo.git &
+$FETCH v1.6.59 https://github.com/pnggroup/libpng.git &
+$FETCH VER-2-15-0 https://github.com/freetype/freetype.git &
+$FETCH v1.18.0 https://github.com/google/googletest.git &
+$FETCH 0.2.7 https://github.com/yaml/libyaml.git &
+$FETCH 3.2.1 https://github.com/libjpeg-turbo/libjpeg-turbo.git &
 $FETCH v1.3.6 https://github.com/xiph/ogg.git &
 $FETCH v1.3.7 https://github.com/xiph/vorbis.git &
-$FETCH v5.8.2-stable https://github.com/wolfSSL/wolfssl.git &
-$FETCH curl-8_17_0 https://github.com/curl/curl.git &
-$FETCH 1.9.6 https://github.com/open-source-parsers/jsoncpp.git &
-$FETCH libxmp-4.6.3 https://github.com/libxmp/libxmp.git &
-$FETCH v1.6 https://github.com/xiph/opus.git &
+$FETCH v5.9.4-stable https://github.com/wolfSSL/wolfssl.git &
+$FETCH curl-8_24_0 https://github.com/curl/curl.git &
+$FETCH 1.9.8 https://github.com/open-source-parsers/jsoncpp.git &
+$FETCH libxmp-4.7.4 https://github.com/libxmp/libxmp.git &
+$FETCH v1.6.1 https://github.com/xiph/opus.git &
 # We need to clone the whole repo and point to the specific hash for now,
 # till they release a new version otherwise we are suffering this issue:
 # https://github.com/ps2dev/ps2sdk/issues/499
 # we need to clone whole repo because it uses `git describe --tags` for version info
 $FETCH 6dfd29e7adb87f2e193575fc3fa88cbf1a0b27df https://github.com/xiph/opusfile.git true &
 $FETCH 1.5.0 https://github.com/xiph/flac.git true &
-# We need to clone the whole repo and point to the specific hash for now,
-# till they release a new version with cmake compatibility
-$FETCH d1b97ed0020bc620a059d3675d1854b40bd2608d https://github.com/Konstanty/libmodplug.git &
-$FETCH libmikmod-3.3.13 https://github.com/sezero/mikmod.git &
+$FETCH v0.8.9.2 https://github.com/Konstanty/libmodplug.git &
+$FETCH libmikmod-3.3.17 https://github.com/sezero/mikmod.git &
 # We need to clone a fork, this is a PR opened for ading cmake support
 # https://github.com/xiph/theora/pull/14
 $FETCH feature/cmake https://github.com/mcmtroffaes/theora.git &
 
 # gsKit requires libtiff
-$FETCH v4.7.1 https://gitlab.com/libtiff/libtiff.git &
+$FETCH v4.7.2 https://gitlab.com/libtiff/libtiff.git &
 
 # Concrete hash for indicating the version of libmpg used 
-$FETCH f7b492a94beba9ee2c826b463891f73e7e9d70e9 https://github.com/libsdl-org/mpg123.git &
+$FETCH e44d79daa34daee0603222a7475a062bc41a53a4 https://github.com/libsdl-org/mpg123.git &
 
 $FETCH 1.2.2 https://github.com/libsndfile/libsndfile.git &
 
-$FETCH v2.5.4 https://github.com/FluidSynth/fluidsynth.git &
+$FETCH v2.6.3 https://github.com/FluidSynth/fluidsynth.git &
 
 # SDL requires to have gsKit
 $FETCH v1.5.1 https://github.com/ps2dev/gsKit.git &
@@ -122,11 +119,10 @@ $FETCH v1.0.0 https://github.com/ps2dev/ps2gl.git &
 # SDL requires ps2_drivers
 $FETCH 2.0.0 https://github.com/fjtrujy/ps2_drivers.git &
 
-# Point to a concrete hash for now, till the SDL team releases a new version
 $FETCH release-2.32.10 https://github.com/libsdl-org/SDL.git &
-$FETCH release-2.8.1 https://github.com/libsdl-org/SDL_mixer.git &
-$FETCH release-2.8.8 https://github.com/libsdl-org/SDL_image.git &
-$FETCH release-2.2.0 https://github.com/libsdl-org/SDL_net.git 
+$FETCH release-2.8.2 https://github.com/libsdl-org/SDL_mixer.git &
+$FETCH release-2.8.12 https://github.com/libsdl-org/SDL_image.git &
+$FETCH release-2.4.0 https://github.com/libsdl-org/SDL_net.git 
 $FETCH release-2.24.0 https://github.com/libsdl-org/SDL_ttf.git &
 
 $FETCH libsmb2-6.2 https://github.com/sahlberg/libsmb2.git &
@@ -135,33 +131,39 @@ $FETCH v1.3.18 https://github.com/lsalzman/enet.git &
 
 # Use wget to download argtable2
 wget -c --directory-prefix=build  http://prdownloads.sourceforge.net/argtable/argtable2-13.tar.gz &
-$FETCH v3.2.2.f25c624 https://github.com/argtable/argtable3.git &
+$FETCH v3.3.1 https://github.com/argtable/argtable3.git &
 
-$FETCH v1.8.2 https://github.com/hyperrealm/libconfig.git &
+$FETCH v1.8.3 https://github.com/hyperrealm/libconfig.git &
 
-$FETCH R_2_7_3 https://github.com/libexpat/libexpat.git &
+$FETCH R_2_11_0 https://github.com/libexpat/libexpat.git &
 
-$FETCH v3.8.4 https://github.com/libarchive/libarchive.git &
+$FETCH v3.8.11 https://github.com/libarchive/libarchive.git &
 
-$FETCH pcre2-10.47 https://github.com/PCRE2Project/pcre2/ &
+$FETCH pcre2-10.49 https://github.com/PCRE2Project/pcre2.git &
 
 $FETCH 11.0.0 https://github.com/leethomason/tinyxml2.git &
 
-# NOTE: We need to clone this commit until a version is released.
+# NOTE: the following repository is archived and unmaintained.
 $FETCH bf5f505d0156ad5c6635d05db06b1bb7593b45b7 https://gitlab.com/bzip2/bzip2.git &
 
-$FETCH 184dac64cd556f435c309bb83ed4a31fe14e1cc5 https://github.com/libgme/game-music-emu.git &
+$FETCH 0.6.6 https://github.com/libgme/game-music-emu.git &
 
-$FETCH v3.0.0 https://github.com/Tehreer/SheenBidi.git &
-$FETCH 26.01 https://github.com/FNA-XNA/FAudio.git &
+$FETCH v3.1.0 https://github.com/Tehreer/SheenBidi.git &
+$FETCH 26.12 https://github.com/FNA-XNA/FAudio.git &
 
-$FETCH munt_2_7_0 https://github.com/munt/munt.git &
+$FETCH munt_2_8_4 https://github.com/munt/munt.git &
 
 # wait for fetch jobs to finish
 wait
 
 # extract argtable2
 tar -xzf build/argtable2-13.tar.gz -C build
+
+# NOTE: libpng
+# Patch out vernum check, since host zlib and target zlib may be different
+pushd build/libpng
+sed -i -e 's/PNG_ZLIB_VERNUM != ZLIB_VERNUM/0/' pngpriv.h
+popd
 
 # NOTE: jsoncpp
 # "snprintf" not found in "std" namespace error may occur, so patch that out here.
@@ -173,6 +175,12 @@ popd
 # flockfile and funlockfile should be made no-ops
 pushd build/xz
 sed -i -e 's/defined _WIN32/1/' lib/getopt.c
+popd
+
+# NOTE: wolfssl
+# Disable alt name support which requires IPv6 APIs
+pushd build/wolfssl
+sed -i -e 's/set(WOLFSSL_IP_ALT_NAME "yes")//' CMakeLists.txt
 popd
 
 # NOTE: ARGTABLE2
@@ -189,7 +197,7 @@ sed -i -e 's/defined (__STDC_VERSION__) && __STDC_VERSION__ >= 199901L/0 \&\& \0
 popd
 
 pushd build/SDL_net
-sed -i -e 's|#include <net/if.h>||' SDLnetsys.h
+sed -i -e 's|#include <net/if.h>||' src/SDLnetsys.h
 popd
 
 ###
@@ -216,7 +224,7 @@ build_ee libyaml -DCMAKE_POLICY_VERSION_MINIMUM=3.5
 build_ee libjpeg-turbo -DENABLE_SHARED=FALSE -DWITH_SIMD=0
 build_ee ogg -DCMAKE_POLICY_VERSION_MINIMUM=3.5
 build_ee vorbis -DCMAKE_POLICY_VERSION_MINIMUM=3.5
-CFLAGS="-DWOLFSSL_GETRANDOM -DNO_WRITEV -DXINET_PTON\(...\)=0" build_ee wolfssl -DWOLFSSL_CRYPT_TESTS=OFF -DWOLFSSL_EXAMPLES=OFF -DWOLFSSL_CURL=ON -DWARNING_C_FLAGS=-w
+CFLAGS="-DWOLFSSL_GETRANDOM -DWOLFSSL_NO_ATOMICS -DNO_WRITEV -DXINET_PTON\(...\)=0" build_ee wolfssl -DWOLFSSL_CRYPT_TESTS=OFF -DWOLFSSL_EXAMPLES=OFF -DWOLFSSL_CURL=ON -DWARNING_C_FLAGS=-w
 CFLAGS="-DSIZEOF_LONG=4 -DSIZEOF_LONG_LONG=8 -DNO_WRITEV" build_ee curl -DENABLE_THREADED_RESOLVER=OFF -DCURL_USE_OPENSSL=OFF -DCURL_USE_WOLFSSL=ON -DCURL_DISABLE_SOCKETPAIR=ON -DHAVE_BASENAME=NO -DHAVE_ATOMIC=NO -DENABLE_WEBSOCKETS=ON -DENABLE_IPV6=OFF -DCURL_USE_LIBPSL=OFF -DCURL_USE_LIBSSH2=OFF
 build_ee libxmp -DBUILD_SHARED=OFF
 build_ee opus
@@ -269,7 +277,7 @@ build_iop libsmb2 -DCMAKE_POLICY_VERSION_MINIMUM=3.5
 
 CFLAGS="-DHAVE_NEWLOCALE -DHAVE_USELOCALE -DHAVE_FREELOCALE" build_ee libconfig -DBUILD_EXAMPLES=OFF -DBUILD_TESTS=OFF -DCMAKE_POLICY_VERSION_MINIMUM=3.5
 
-CFLAGS="-D_BSD_SOURCE" build_ee libexpat/expat -DEXPAT_BUILD_EXAMPLES=OFF -DEXPAT_BUILD_TESTS=OFF -DEXPAT_SHARED_LIBS=OFF -DEXPAT_BUILD_TOOLS=OFF
+CFLAGS="-D_BSD_SOURCE -DXML_POOR_ENTROPY" build_ee libexpat/expat -DEXPAT_BUILD_EXAMPLES=OFF -DEXPAT_BUILD_TESTS=OFF -DEXPAT_SHARED_LIBS=OFF -DEXPAT_BUILD_TOOLS=OFF
 build_ee libarchive -DBUILD_SHARED_LIBS=OFF -DENABLE_WERROR=OFF -DENABLE_TEST=OFF
 
 CFLAGS="-Wno-incompatible-pointer-types" build_ee pcre2 -DPCRE2_BUILD_PCRE2GREP=OFF -DPCRE2_BUILD_TESTS=OFF
